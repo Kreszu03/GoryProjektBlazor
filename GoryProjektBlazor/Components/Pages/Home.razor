@@ -1,0 +1,156 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<header>
+    <div class="header-content">
+        <img src="tatry.png" alt="Logo Góry" class="header-logo">
+        <img src="las.png" alt="Choinki boczne" class="header-side-img">
+        <h1>Górskie Wędrówki i Alpinizm</h1>
+        <p class="student-info">Wykonał: <strong> Krystian Żakowiec </strong> | Nr albumu: <strong> 126042</strong></p>
+        <p class="subtitle">Z miłości do wysokości, przestrzeni i przekraczania własnych granic.</p>
+    </div>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#o-mnie">Filozofia gór</a></li>
+        <li><a href="#ulubione">Top 3 Szlaki</a></li>
+        <li><a href="#sprzet">Ekwipunek</a></li>
+        <li><a href="#zasady">Zasady</a></li>
+    </ul>
+</nav>
+
+<main>
+    <section id="o-mnie">
+        <h2>Dlaczego ciągnie mnie w góry?</h2>
+        <div class="flex-container">
+            <div class="flex-item">
+                <h3>Ucieczka od codzienności</h3>
+                <p>Góry to dla mnie miejsce, gdzie mogę całkowicie odciąć się od zgiełku miasta. Kiedy wchodzę na szlak i tracę zasięg w telefonie, zapominam o codziennych problemach i stresie. To niesamowite uczucie wolności, gdy po wielu godzinach wyczerpującej wspinaczki stajesz na szczycie i widzisz świat z zupełnie innej, szerszej perspektywy.</p>
+            </div>
+            <div class="flex-item">
+                <h3>Pokora i samodoskonalenie</h3>
+                <p>Wspinaczka to najlepsza szkoła charakteru. Uczy mnie ogromnej pokory wobec natury – w górach pogoda potrafi zmienić się w kilkanaście minut, dlatego zawsze trzeba zachować czujność i respekt. Każda nowa wyprawa to dla mnie test własnych możliwości fizycznych i psychicznych, a także nauka radzenia sobie w trudnych sytuacjach.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="ulubione" class="light-bg">
+        <h2>Moje ulubione szlaki w Polsce</h2>
+        <p class="section-intro">Polska oferuje niesamowitą różnorodność pasm górskich. Wybierz stopień trudności poniżej:</p>
+
+        <div style="text-align: center; margin-bottom: 25px;">
+            <button style="background-color: var(--primary-color); border: none; color: white; padding: 10px 20px; cursor: pointer; margin: 5px; border-radius: 5px; font-weight: bold;" @onclick='() => FiltrujSzlak("Wszystkie")'>Pokaż Wszystkie</button>
+            <button style="background-color: #c0392b; border: none; color: white; padding: 10px 20px; cursor: pointer; margin: 5px; border-radius: 5px; font-weight: bold;" @onclick='() => FiltrujSzlak("Trudny")'>Szlaki Trudne</button>
+            <button style="background-color: #27ae60; border: none; color: white; padding: 10px 20px; cursor: pointer; margin: 5px; border-radius: 5px; font-weight: bold;" @onclick='() => FiltrujSzlak("Łatwy")'>Szlaki Łatwe/Średnie</button>
+        </div>
+
+        <div class="cards-container">
+            @if (WybranyStopien == "Wszystkie" || WybranyStopien == "Trudny")
+            {
+                <article class="card">
+                    <img src="tatry.png" alt="Ikona Tatr" class="card-icon">
+                    <h3>Tatry: Orla Perć</h3>
+                    <p>Najtrudniejszy szlak w Polsce. Przejście go wymaga pełnego skupienia, dobrej kondycji i braku lęku wysokości, ale widoki rekompensują każdy wysiłek.</p>
+                </article>
+            }
+
+            @if (WybranyStopien == "Wszystkie" || WybranyStopien == "Łatwy")
+            {
+                <article class="card">
+                    <img src="las.png" alt="Ikona Karkonoszy" class="card-icon">
+                    <h3>Karkonosze: Śnieżka</h3>
+                    <p>Królowa Karkonoszy z charakterystycznym obserwatorium. Fantastyczny cel na weekendowy wyjazd, oferujący przepiękne panoramy na obie strony granicy.</p>
+                </article>
+
+                <article class="card">
+                    <img src="plecak%20gorski.png" alt="Ikona Bieszczad" class="card-icon">
+                    <h3>Bieszczady: Połoniny</h3>
+                    <p>Magiczne miejsce, zwłaszcza jesienią. Nie ma nic lepszego niż kilkudniowy trekking z ciężkim plecakiem przez dzikie, bezkresne morze traw i wzgórz.</p>
+                </article>
+            }
+        </div>
+    </section>
+
+    <section id="sprzet">
+        <div class="flex-container align-center">
+            <div class="flex-item-img">
+                <img src="plecak%20gorski.png" alt="Ekwipunek" class="large-icon">
+                <div style="margin-top: 15px; font-size: 1.3rem; font-weight: bold; color: var(--secondary-color)">
+                    Spakowano: @SpakowaneElementy / 5 rzeczy
+                </div>
+            </div>
+            <div class="flex-item">
+                <h2>Ekwipunek: Asystent Pakowania</h2>
+                <p>Zaznacz rzeczy, które zabierasz do plecaka, aby zaktualizować status:</p>
+                <ul class="styled-list">
+                    <li><label><input type="checkbox" @onchange="PrzeliczKoszyk" style="transform: scale(1.5); margin-right: 10px;" /> <strong>Dobre buty trekkingowe:</strong> Wygodne, rozchodzone, trzymające kostkę.</label></li>
+                    <li><label><input type="checkbox" @onchange="PrzeliczKoszyk" style="transform: scale(1.5); margin-right: 10px;" /> <strong>Odzież na cebulkę:</strong> Warstwy termoaktywne oraz lekka kurtka.</label></li>
+                    <li><label><input type="checkbox" @onchange="PrzeliczKoszyk" style="transform: scale(1.5); margin-right: 10px;" /> <strong>Apteczka:</strong> Bandaże, plastry, folia NRC (koc termiczny) i leki.</label></li>
+                    <li><label><input type="checkbox" @onchange="PrzeliczKoszyk" style="transform: scale(1.5); margin-right: 10px;" /> <strong>Nawigacja i zasilanie:</strong> Powerbank, aplikacja Ratunek i mapa papierowa.</label></li>
+                    <li><label><input type="checkbox" @onchange="PrzeliczKoszyk" style="transform: scale(1.5); margin-right: 10px;" /> <strong>Prowiant:</strong> Zapas wody (min. 2 litry), czekolada lub batony.</label></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="zasady">
+        <div class="flex-container align-center">
+            <div class="flex-item">
+                <h2>Złote zasady na szlaku</h2>
+                <p>Góry są dla wszystkich, ale wymagają odpowiedniego zachowania. Zawsze stosuję się do zasady "Leave No Trace" – wszystkie śmieci zabieram ze sobą z powrotem. Pamiętam też o turystycznym savoir-vivre: witam się z innymi na szlaku, ustępuję miejsca schodzącym, nie zbaczam z wyznaczonych ścieżek i pod żadnym pozorem nie hałasuję, by nie płoszyć dzikich zwierząt.</p>
+            </div>
+            <div class="flex-item-img">
+                <img src="las.png" alt="Zasady natury" class="large-icon">
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-top">
+        <div class="footer-left">
+            <div class="footer-title">
+                <img src="tatry.png" alt="Ikona projektu" class="footer-icon">
+                Górskie Wędrówki i Alpinizm
+            </div>
+            <p>Strona internetowa zrealizowana na potrzeby zajęć z przedmiotu "Wybrane Środowiska Programowania" w ramach studiów w Społecznej Akademii Nauk.</p>
+        </div>
+        <div class="footer-right">
+            <strong>Stack technologiczny:</strong>
+            <p>C# + .NET 8.0 Blazor Server</p>
+        </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+        <p>Projekt i realizacja: <strong> Krystian Żakowiec </strong> (Album: <strong> 126042 </strong>) &copy; 2026 Społeczna Akademia Nauk</p>
+    </div>
+</footer>
+
+@code {
+    // Stan UI: Filtrowanie szlaków
+    private string WybranyStopien = "Wszystkie";
+
+    private void FiltrujSzlak(string stopien)
+    {
+        WybranyStopien = stopien;
+    }
+
+    // Stan UI: Kalkulator ekwipunku
+    private int SpakowaneElementy = 0;
+
+    private void PrzeliczKoszyk(ChangeEventArgs e)
+    {
+        if (e.Value is bool isChecked)
+        {
+            if (isChecked)
+            {
+                SpakowaneElementy++;
+            }
+            else
+            {
+                SpakowaneElementy--;
+            }
+        }
+    }
+}
